@@ -1,23 +1,26 @@
 package es.upm.dit.repaso.PatiodeJuegos;
-
+import java.util.concurrent.*;
+import java.io.FileInputStream;
 import java.util.HashSet;
 import java.util.Scanner;
 import java.util.Set;
+public class PatioDeJuegos implements Callable<Integer> {
+	
+	private int[] arr;
+	public PatioDeJuegos(int[] arr) {
+		this.arr = arr;
+	}
 
-public class PatioDeJuegos {
-	
-	public static void main(String[] args) {
-	
-		Set<Float> floats = new HashSet<Float>();
-		Scanner sc = new Scanner(System.in);
-		int i = 0; 
-		while (i < 10) {
-			floats.add(sc.nextFloat());
+	@Override
+	public Integer call() throws Exception {
+		int suma = 0;
+		for(int i:arr) {
+			suma+=arr[i];
 		}
-		
+		return suma;
+	}
+	}
 	
-		
-		
-		
 	
-}}
+	
+	
